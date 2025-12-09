@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACCO Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <script>
+        // Logout function
+        function logout() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "loginadmin.html";
+        }
+
+        // Function to preview and update the profile picture
+        function updateProfilePicture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-pic').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Function to navigate to the next page (notifications)
+        function goToNextPage() {
+            window.location.href = "notif.html";
+        }
+    </script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="v24_136.png" alt="Goodlife Logo">
+        </div>
+        <h2>Goodlife</h2>
+        <ul>
+            <li><a href="#"><span class="icon">🏠</span> Dashboard</a></li>
+            <li><a href="members.html"><span class="icon">👥</span> Members</a></li>
+            <li><a href="loans.html"><span class="icon">💰</span> Loans</a></li>
+            <li><a href="management.php"><span class="icon">💳</span> Transaction</a></li>
+            <li><a href="announcement.html"><span class="icon">📢</span> Announcement</a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span> Settings</a></li>
+            <li><a href="#" onclick="logout()"><span class="icon">🚪</span> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="profile">
+                <img id="profile-pic" src="profile.png" alt="Admin Profile" class="profile-pic">
+                <span class="profile-name">Admin</span>
+            </div>
+
+            <div class="actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search..." class="search-input">
+                    <button class="search-button">🔍</button>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <div class="notification">
+                    <button class="notification-button" onclick="goToNextPage()">
+                        🔔
+                    </button>
+                </div>
+                <button class="logout-button" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="cards-and-graph">
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Members</h3>
+                    <p>150</p>
+                </div>
+                <div class="card">
+                    <h3>Total Loans</h3>
+                    <p>₱2,750,000</p>
+                </div>
+                <div class="card">
+                    <h3>Total Deposits</h3>
+                    <p>₱4,125,000</p>
+                </div>
+                <div class="card">
+                    <h3>Pending Loans</h3>
+                    <p>5</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graph Section -->
+        <div class="graph">
+            <h2>Performance Overview</h2>
+            <canvas id="saccoLineChart"></canvas>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                function renderLineChart() {
+                    const ctx = document.getElementById('saccoLineChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                            datasets: [
+                                {
+                                    label: 'Deposits',
+                                    data: [275000, 385000, 440000, 330000, 495000, 412500],
+                                    borderColor: 'rgba(54, 162, 235, 1)',
+                                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                                    borderWidth: 2,
+                                    tension: 0.3,
+                                },
+                                {
+                                    label: 'Loans',
+                                    data: [165000, 220000, 247500, 275000, 192500, 220000],
+                                    borderColor: 'rgba(255, 99, 132, 1)',
+                                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                                    borderWidth: 2,
+                                    tension: 0.3,
+                                },
+                            ],
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Monthly Deposits and Loans (PHP)',
+                                },
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Amount (PESO)',
+                                    },
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Months',
+                                    },
+                                },
+                            },
+                        },
+                    });
+                }
+
+                window.onload = renderLineChart;
+            </script>
+        </div>
+    </main>
+</body>
+</html>

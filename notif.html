@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Send Notification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .message {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin: Send Notification to User</h1>
+    <label for="notification">Enter Notification:</label>
+    <input type="text" id="notification" placeholder="Type your notification">
+    <button id="sendNotificationBtn">Send Notification</button>
+
+    <div class="message" id="message"></div>
+
+    <script>
+        const sendNotificationBtn = document.getElementById("sendNotificationBtn");
+        const notificationInput = document.getElementById("notification");
+        const messageDiv = document.getElementById("message");
+
+        sendNotificationBtn.addEventListener("click", function() {
+            const notificationText = notificationInput.value.trim();
+
+            if (notificationText === "") {
+                messageDiv.textContent = "Please enter a notification!";
+                return;
+            }
+
+            // Simulate sending notification - save it to localStorage (or would be sent to backend)
+            let notifications = JSON.parse(localStorage.getItem('userNotifications')) || [];
+            notifications.push(notificationText);
+
+            // Save notifications back to localStorage
+            localStorage.setItem('userNotifications', JSON.stringify(notifications));
+
+            messageDiv.textContent = "Notification sent to the user!";
+            notificationInput.value = ''; // Clear the input
+        });
+    </script>
+</body>
+</html>

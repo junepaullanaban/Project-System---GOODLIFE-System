@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Processing</title>
+    <link rel="stylesheet" href="paymentprocessing.css"> <!-- Link to your CSS file -->
+    <style>
+        .payment-select-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-select-container img {
+            width: 40px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .payment-method-form {
+            margin-top: 20px;
+        }
+
+        .inputBox {
+            margin-bottom: 15px;
+        }
+
+        .inputBox span {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <form action="submit_payment.php" method="POST">
+
+        <div class="row">
+
+            <div class="col">
+
+                <h3 class="title">Billing Address</h3>
+
+                <div class="inputBox">
+                    <span>Email:</span>
+                    <input type="email" name="email" placeholder="example@example.com" required>
+                </div>
+                <div class="inputBox">
+                    <span>Phone Number:</span>
+                    <input type="phone" name="phone" placeholder="09########" required>
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <h3 class="title">Payment</h3>
+
+                <div class="inputBox">
+                    <span>Choose Payment Method:</span>
+                    <div class="payment-select-container">
+                        <img id="payment-logo" src="placeholder.png" alt="Payment Logo"> <!-- Placeholder for logo -->
+                        <select name="payment_method" id="payment-method" onchange="togglePaymentMethod()" required>
+                            <option value="" data-logo="placeholder.png">--Select--</option>
+                            <option value="gcash" data-logo="gcash.png">GCash</option>
+                            <option value="paymaya" data-logo="maya.png">PayMaya</option>
+                            
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Payment Method Forms -->
+                <div id="gcash-form" class="payment-method-form" style="display: none;">
+                    <div class="inputBox">
+                        <span>Transaction Reference Number:</span>
+                        <input type="text" name="paymaya_reference" placeholder="Enter transaction reference number">
+                    </div>
+                    <div class="inputBox">
+                        <span>Upload Confirmation Screenshot:</span>
+                        <input type="file" name="paymaya_screenshot" accept="image/*">
+                    </div>
+                </div>
+
+                <div id="paymaya-form" class="payment-method-form" style="display: none;">
+                    <div class="inputBox">
+                        <span>Transaction Reference Number:</span>
+                        <input type="text" name="paymaya_reference" placeholder="Enter transaction reference number">
+                    </div>
+                    <div class="inputBox">
+                        <span>Upload Confirmation Screenshot:</span>
+                        <input type="file" name="paymaya_screenshot" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="inputBox">
+                    <span>Amount Paid:</span>
+                    <input type="number" name="amount" placeholder="Enter amount" required>
+                </div>
+
+            </div>
+
+        </div>
+
+        <input type="submit" value="Submit" class="submit-btn">
+
+    </form>
+
+</div>    
+
+<script>
+    function togglePaymentMethod() {
+        const selectedOption = document.getElementById('payment-method').selectedOptions[0];
+        const selectedMethod = selectedOption.value;
+        const logoPath = selectedOption.getAttribute('data-logo');
+        
+        // Update the logo
+        document.getElementById('payment-logo').src = logoPath;
+
+        // Get all payment forms
+        const paymentForms = {
+            gcash: document.getElementById('gcash-form'),
+            paymaya: document.getElementById('paymaya-form')
+        };
+
+        // Hide all forms initially
+        Object.values(paymentForms).forEach(form => form.style.display = 'none');
+
+        // Display the selected form
+        if (paymentForms[selectedMethod]) {
+            paymentForms[selectedMethod].style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>

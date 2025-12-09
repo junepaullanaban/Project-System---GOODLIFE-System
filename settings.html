@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - User Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <!-- Logo added -->
+            <img src="v24_136.png" alt="Logo" class="logo">
+            <h1>Admin Settings</h1>
+        </header>
+
+        <div class="settings-section">
+            <!-- Profile Section -->
+            <div class="settings-item">
+                <h2>Account Settings</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" value="" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" value="" required>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Change Password Section -->
+            <div class="settings-item">
+                <h2>Change Password</h2>
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password:</label>
+                        <input type="password" id="currentPassword" name="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password:</label>
+                        <input type="password" id="newPassword" name="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password:</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Change Password</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="settings-item">
+                <h2>Notifications</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="email-notifications">Email Notifications:</label>
+                        <input type="checkbox" id="email-notifications" name="email-notifications" checked>
+                    </div>
+                    <div class="form-group">
+                        <label for="sms-notifications">SMS Notifications:</label>
+                        <input type="checkbox" id="sms-notifications" name="sms-notifications">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Save Changes Button -->
+            <div class="settings-actions">
+                <button class="save-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle Change Password Form Submission
+        document.getElementById('changePasswordForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validate password fields
+            if (newPassword !== confirmPassword) {
+                alert("New password and confirmation do not match!");
+                return;
+            }
+
+            if (currentPassword && newPassword) {
+                // Here you can handle the password change logic, like sending the data to the server.
+                console.log('Password change successful.');
+                alert('Password changed successfully!');
+            } else {
+                alert('Please fill in all fields.');
+            }
+
+            // Reset the form after submission
+            document.getElementById('changePasswordForm').reset();
+        });
+    </script>
+</body>
+</html>

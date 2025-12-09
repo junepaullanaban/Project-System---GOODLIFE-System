@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "message": "Payment submitted successfully",
+  "data": {
+    "email": "example@example.com",
+    "phone": "09123456789",
+    "payment_method": "gcash",
+    "amount": "100",
+    "reference": "AB123456789",
+    "screenshot_path": "uploads/1609452001_screenshot.png"
+  }
+}

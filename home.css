@@ -1,0 +1,356 @@
+* {
+    box-sizing: border-box;
+  }
+  body {
+    font-size: 14px;
+    
+  }
+  .v2201_3 {
+    width: 100%;
+    height: 1024px;
+    background: rgba(255,255,255,1);
+    position: relative;
+    top: 0px;
+    left: 0px;
+    overflow: hidden;
+  }
+  .v2201_19 {
+    width: 100%;
+    height: 100%;
+    background: url("v22_123.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: absolute;
+    top: 22px;
+    left: 76px;
+  }
+  
+  body {
+    background-image: url('.png');
+    background-size: 100vh;
+    background-repeat: no-repeat;
+    background-position: center center;
+  }
+  .v2201_29 {
+    width: 200%;
+    height: 85px;
+    background: linear-gradient(rgba(243,236,236,1), rgba(141,137,137,1));
+    position: relative;
+    top: 0px;
+    left: 0px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    overflow: hidden;
+  }
+  .v2201_83 {
+    width: 93px;
+    position: absolute;
+    top: 36px;
+    left: 1360px;
+    font-family: Inter;
+    font-weight: Extra Bold;
+    font-size: 16px;
+    opacity: 1;
+    text-align: left;
+  }
+  .name {
+    color: #fff;
+  }
+  .v2201_81 {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 25px;
+    left: 1318px;
+  }
+  
+  .v2201_14 {
+    width: 80px;
+    height: 76px;
+    background: url("v24_136.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 1;
+    position: absolute;
+    top: 4px;
+    left: 13px;
+    overflow: hidden;
+  }
+  
+  .v2201_25 {
+    width: 816px;
+    color: rgba(0,75,104,1);
+    position: absolute;
+    top: 17px;
+    left: 107px;
+    font-family: Inter;
+    font-weight: bold Italic;
+    font-size: 40px;
+    opacity: 1;
+    text-align: left;
+  }
+  
+  .v26_147 {
+    width: 156px;
+    color: rgba(0,75,104,1);
+    position: absolute;
+    top: 26px;
+    left: 760px;
+    font-family: Inter;
+    font-weight: bold;
+    font-size: 20px;
+    opacity: 1;
+    text-align: center;
+  }
+  
+  .v2201_45 {
+    color: rgba(0,0,0,1);
+    position: absolute;
+    top: 276px;
+    left: 614px;
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: left;
+  }
+  
+  .v2201_46 {
+    width: 300px;
+    height: 939px;
+    background: #386A9C !important;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 85px;
+    left: -20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    overflow: hidden;
+    padding-top: 20px;
+  }
+  
+  .name {
+    color: #fff;
+  }
+  
+  .v2201_47 {
+    width: 200px;
+    color: rgba(0,0,0,1);
+    position: absolute;
+    top: 300px;
+    left: 40px;
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: center;
+  }
+  
+  .v2201_47, .v2201_49, .v2201_53, .v2201_54, .v2201_57 {
+    width: 200px;
+    color: rgba(0,0,0,1);
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: center;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  
+  .v2201_49 {
+    width: 200px;
+    color: rgba(0,0,0,1);
+    position: absolute;
+    top: 200px;
+    left: 40px;
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: center;
+  }
+  
+  .v2201_47:hover, .v2201_49:hover, .v2201_53:hover, .v2201_54:hover, .v2201_57:hover {
+    background-color: #f1c40f;
+    color: #fff;
+  }
+  
+  
+  .name {
+    color: #fff;
+  }
+  
+  
+  .v2201_53 {
+    width: 200px;
+    color: rgba(0,0,0,1);
+    position: absolute;
+    top: 500px;
+    left: 40px;
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: center;
+  }
+  
+  .v2201_54 {
+    width: 200px;
+    color: rgba(0,0,0,1);
+    position: absolute;
+    top: 600px;
+    left: 40px;
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: center;
+  }
+  
+  .v2201_57 {
+    width: 200px;
+    color: rgba(0,0,0,1);
+    position: absolute;
+    top: 400px;
+    left: 40px;
+    font-family: Inter;
+    font-weight: Regular;
+    font-size: 16px;
+    opacity: 1;
+    text-align: center;
+  }
+  
+  
+  /* Basic button styles */
+  span.v2201_47, 
+  span.v2201_49, 
+  span.v2201_53, 
+  span.v2201_54, 
+  span.v2201_55, 
+  span.v2201_57, 
+  span.v2201_58,  
+  span.v2201_60,  
+  span.v2201_62 {
+      cursor: pointer;
+      transition: all 0.3s ease;
+  }
+  
+  /* Add a hover effect */
+  span.v2201_47:hover, 
+  span.v2201_49:hover,  
+  span.v2201_53:hover, 
+  span.v2201_54:hover, 
+  span.v2201_55:hover, 
+  span.v2201_57:hover, 
+  span.v2201_58:hover,  
+  span.v2201_60:hover,  
+  span.v2201_62:hover {
+      color: #fff;  /* Change text color on hover */
+      background-color: rgba(0, 0, 0, 0.7);  /* Add background color */
+      border-radius: 5px;  /* Slight border-radius for the effect */
+      padding: 5px;
+  }
+  
+  /* Add a click effect */
+  span.v2201_47:active, 
+  span.v2201_49:active,  
+  span.v2201_53:active, 
+  span.v2201_54:active, 
+  span.v2201_55:active, 
+  span.v2201_57:active, 
+  span.v2201_58:active,  
+  span.v2201_60:active,  
+  span.v2201_62:active {
+      transform: scale(0.95);  /* Slightly shrink the button on click */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  /* Add a shadow on click */
+  }
+  .name {
+    color: #fff;
+  }
+  
+  .name {
+    color: #fff;
+  }
+  
+  .name {
+    color: #fff;
+  }
+  
+  .name {
+    color: #fff;
+  }
+  
+  .name {
+    color: #fff;
+  }
+  
+  .name {
+    color: #fff;
+  }
+  
+  .name {
+    color: #fff;
+  }
+
+  /* Modal styling */
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal-content {
+  position: relative;
+}
+
+.modal .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal h2 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+/* Main Content */
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #34495e;
+}
+

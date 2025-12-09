@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - Cooperative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="members.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <img src="v24_133.png" alt="Cooperative Logo" class="logo">
+            <h1>Cooperative Members</h1>
+        </header>
+
+        <div class="members-section">
+            <button class="add-member-btn" onclick="showModal()">Add New Member</button>
+            <table class="members-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Member Name</th>
+                        <th>Email</th>
+                        <th>Contact Number</th>
+                        <th>Gender</th> <!-- New Gender column -->
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        
+
+   <!-- Modal for Add New Member Form -->
+<div class="modal" id="modal">
+    <h2>Add New Member</h2>
+    <form class="add-member-form" id="addMemberForm">
+        <div class="form-group">
+            <label for="memberName">Full Name:</label>
+            <input type="text" id="memberName" name="name" placeholder="Enter member's full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="memberEmail">Email:</label>
+            <input type="email" id="memberEmail" name="email" placeholder="Enter email address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="memberContact">Contact Number:</label>
+            <input type="tel" id="memberContact" name="contact" placeholder="Enter contact number" required>
+        </div>
+
+        <div class="form-group">
+            <label for="memberGender">Gender:</label>
+            <select id="memberGender" name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="memberStatus">Status:</label>
+            <select id="memberStatus" name="status" required>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">Submit</button>
+            <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </form>
+</div>
+
+
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeModal()"></div>
+
+    <script>
+        // Function to show the modal and overlay
+        function showModal() {
+            document.getElementById('modal').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        // Function to close the modal and overlay
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        // Function to handle form submission
+        document.getElementById('addMemberForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('memberName').value;
+            const email = document.getElementById('memberEmail').value;
+            const contact = document.getElementById('memberContact').value;
+            const gender = document.getElementById('memberGender').value;  // Get the selected gender
+            const status = document.getElementById('memberStatus').value;
+
+            
+            if (name && email && contact && gender) {
+                 // Create a new row in the table or handle data as required
+                const table = document.querySelector('.members-table tbody');
+                const rowCount = table.rows.length + 1;
+
+                const newRow = `
+                   <tr>
+                <td>${rowCount}</td>
+                <td>${name}</td>
+                <td>${email}</td>
+                <td>${contact}</td>
+                <td>${gender}</td>  <!-- Display the gender here -->
+                <td>${status}</td>
+                <td>
+                    <button class="edit-btn">Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </td>
+            </tr>
+        `;
+
+                table.insertAdjacentHTML('beforeend', newRow);
+
+                // Close the modal and overlay after submission
+                closeModal();
+
+                
+               // Optionally clear the form inputs
+                  document.getElementById('memberName').value = '';
+                  document.getElementById('memberEmail').value = '';
+                  document.getElementById('memberContact').value = '';
+                  document.getElementById('memberGender').value = 'Male';  // Reset gender to default
+                  document.getElementById('memberStatus').value = 'Active';
+
+                alert('New member added successfully!');
+            } else {
+                alert('Please fill in all fields before submitting.');
+            }
+        });
+    </script>
+
+</body>
+</html>

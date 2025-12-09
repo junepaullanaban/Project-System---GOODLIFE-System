@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation - Goodlife Memorial Chapel</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="evaluation.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-container">
+            <img src="v24_136.png" alt="Goodlife Memorial Chapel Logo" class="logo">
+        </div>
+
+    <div class="container">
+        <h1 class="title">Service Evaluation</h1>
+        <p class="subtitle">Your feedback helps us improve. Please take a moment to evaluate our services.</p>
+        
+        <form action="submit_evaluation.php" method="POST" class="evaluation-form">
+            <!-- User Information -->
+            <div class="form-group">
+                <label for="full-name">Full Name:</label>
+                <input type="text" id="full-name" name="full_name" placeholder="" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="" required>
+            </div>
+
+            <!-- Service Ratings -->
+            <div class="form-group">
+                <label>Rate the quality of our services:</label>
+                <div class="rating-options">
+                    <label><input type="radio" name="service_rating" value="5" required> Excellent</label>
+                    <label><input type="radio" name="service_rating" value="4"> Very Good</label>
+                    <label><input type="radio" name="service_rating" value="3"> Good</label>
+                    <label><input type="radio" name="service_rating" value="2"> Fair</label>
+                    <label><input type="radio" name="service_rating" value="1"> Poor</label>
+                </div>
+            </div>
+
+            <!-- Feedback Section -->
+            <div class="form-group">
+                <label for="feedback">Your Feedback:</label>
+                <textarea id="feedback" name="feedback" rows="5" placeholder="Share your thoughts..." required></textarea>
+            </div>
+
+            <!-- Additional Suggestions -->
+            <div class="form-group">
+                <label for="suggestions">Suggestions for Improvement:</label>
+                <textarea id="suggestions" name="suggestions" rows="4" placeholder="Your suggestions..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Submit Evaluation</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
